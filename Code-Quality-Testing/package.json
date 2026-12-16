@@ -5,8 +5,7 @@
   "main": "index.js",
   "scripts": {
   "test": "vitest",
-  "prepare": "husky"
-  },
+  "prepare": "cd .. && husky Code-Quality-Testing/.husky"  },
   "keywords": [],
   "author": "",
   "license": "ISC",
@@ -21,9 +20,9 @@
     "vitest": "^5.1.2"
   },
   "lint-staged": {
-    "*.{js,mjs,cjs}": [
-      "eslint --fix",
-      "prettier --write"
+  "*.{js,mjs,cjs}": [
+      "Code-Quality-Testing/node_modules/.bin/eslint --fix",
+      "Code-Quality-Testing/node_modules/.bin/prettier --write"
     ]
   }
 }
