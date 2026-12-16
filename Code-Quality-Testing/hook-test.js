@@ -1,1 +1,1 @@
-console.log("Husky is working")
+console.log('Testing ESLint, Prettier and Husky');
