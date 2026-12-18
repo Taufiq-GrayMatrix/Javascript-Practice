@@ -24,58 +24,57 @@ import { employees } from '../src/calculator.js';
 //     expect((increasesalary)).toEqual([20000, 25000, 30000, 35000]);
 // })
 
-// test("Object working or not",()=>{
-//     expect((student)).toEqual({
-//     name: "Priya",
-//     age: 24,
-//     department: "IT",
-//     salary: 35000
-// });
-// })
+test('Object working or not', () => {
+  expect(student).toEqual({
+    name: 'Priya',
+    age: 24,
+    department: 'IT',
+    salary: 35000,
+  });
+});
 
-// describe("Bonus Eligibility Test",()=>{
+describe('Bonus Eligibility Test', () => {
+  beforeEach(() => {
+    console.log('starting a test');
+  });
 
-//     beforeEach(()=>{
-//         console.log("starting a test");
-//     })
+  test('Is the employee eligible', () => {
+    expect(isEligibleForBonus(35000)).toBe(true);
+  });
 
-//     test("Is the employee eligible",()=>{
-//         expect((isEligibleForBonus(35000))).toBe(true);
-//     });
+  test('Employee is not Eligible', () => {
+    expect(isEligibleForBonus(25000)).toBe(false);
+  });
 
-//     test("Employee is not Eligible",()=>{
-//         expect((isEligibleForBonus(25000))).toBe(false);
-//     });
+  test('Employee eligible at minimum salary', () => {
+    expect(isEligibleForBonus(30000)).toBe(true);
+  });
 
-//     test("Employee eligible at minimum salary",()=>{
-//         expect((isEligibleForBonus(30000))).toBe(true);
-//     })
+  test('Invalid salary', () => {
+    expect(() => isEligibleForBonus(-5000)).toThrow('Invalid salary');
+  });
+});
 
-//     test("Invalid salary", () => {
-//         expect(() => isEligibleForBonus(-5000)).toThrow("Invalid salary");
-//     });
-// });
+describe('Employee Tests', () => {
+  let salary;
 
-// describe("Employee Tests",()=>{
-//     let salary;
+  beforeEach(() => {
+    salary = 35000;
+    console.log('Before  test');
+  });
 
-//     beforeEach(()=>{
-//         salary=35000;
-//         console.log("Before  test");
-//     });
+  afterEach(() => {
+    console.log('After test');
+  });
 
-//     afterEach(()=>{
-//         console.log("After test");
-//     });
+  test('check salary', () => {
+    expect(salary).toBe(35000);
+  });
 
-//     test("check salary",()=>{
-//         expect(salary).toBe(35000);
-//     });
-
-//     test("check bonus eligibility",()=>{
-//         expect(isEligibleForBonus(salary)).toBe(true);
-//     });
-// })
+  test('check bonus eligibility', () => {
+    expect(isEligibleForBonus(salary)).toBe(true);
+  });
+});
 
 describe('Bonus Eligibility Test', () => {
   let salary;
