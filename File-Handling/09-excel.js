@@ -18,7 +18,7 @@ app.get("/export-excel",async(req,res)=>{
         { header: "Name", key: "name", width: 20 },
         { header: "Department", key: "department", width: 20 },
     ];
-
+    
     sheet.addRows(employees);
     sheet.getRow(1).font = { bold: true};
 

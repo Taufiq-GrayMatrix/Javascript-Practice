@@ -37,7 +37,7 @@ const userSchema=z.object({
     name: z.string().trim().min(3, "Name must be at least 3 characters").max(20, "Name cannot exceed 20 characters"),
     email: z.email("Must be a valid email"),
     password: z.string().min(8, "Password must be at least 8 characters"),    age: z.int("Age must be a whole number").min(18, "Age must be 18 or more").optional(), 
-    role:z.enum(["user","admin"]).default("user")
+    // role:z.enum(["user","admin"]).default("user")
 });
 
 app.post("/register",(req,res)=>{
