@@ -21,7 +21,7 @@ const upload= multer({
     },
 });
 
-app.post("/avatar",upload.single("avatar"),(req,res)=>{
+app.post("/profile-image",upload.single("profileImage"),(req,res)=>{
     if(!req.file){
         return res.status(400).json({
             message:"Please upload a file"
